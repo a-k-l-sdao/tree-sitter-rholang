@@ -4,87 +4,37 @@ Tree-sitter grammar and highlight queries for [Rholang](https://rholang.io), the
 
 ## Neovim Setup
 
-### Prerequisites
-
-Neovim 0.9+ with [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) installed.
-
-### 1. Register the parser
-
-Add this to your Neovim config (e.g. `~/.config/nvim/init.lua` or equivalent):
+### Neovim 0.12+ (vim.pack)
 
 ```lua
-local parser_config = require('nvim-treesitter.parsers').get_parser_configs()
-
-parser_config.rholang = {
-  install_info = {
-    url = '~/projects/tree-sitter-rholang', -- local path or GitHub URL
-    files = { 'src/parser.c' },
-    branch = 'main',
-    generate_requires_npm = false,
-    requires_generate_from_grammar = false,
-  },
-  filetype = 'rholang',
-}
-```
-
-If you publish this repo, replace the `url` with:
-
-```lua
-url = 'https://github.com/a-k-l-sdao/tree-sitter-rholang',
-```
-
-### 2. Associate `.rho` files with the `rholang` filetype
-
-```lua
-vim.filetype.add({
-  extension = {
-    rho = 'rholang',
-  },
+vim.pack.add({
+    {
+        src = "https://github.com/a-k-l-sdao/tree-sitter-rholang",
+        build = "make",
+    },
 })
 ```
 
-### 3. Install the parser
+That's it. The plugin:
+- Registers `.rho` files as `rholang` filetype
+- Compiles `parser/rholang.so` via the build step
+- Ships `queries/rholang/highlights.scm` on the runtimepath
 
-```vim
-:TSInstall rholang
-```
-
-Or from Lua:
-
-```lua
-require('nvim-treesitter.install').ensure_installed({ 'rholang' })
-```
-
-### 4. Copy highlight queries
-
-Neovim needs the queries in its runtime path. The simplest way:
-
-```bash
-mkdir -p ~/.config/nvim/queries/rholang
-cp ~/projects/tree-sitter-rholang/queries/highlights.scm ~/.config/nvim/queries/rholang/
-```
-
-Alternatively, add this repo as a Neovim plugin (via lazy.nvim, packer, etc.) and the `queries/` directory will be picked up automatically.
-
-#### lazy.nvim example
+### lazy.nvim
 
 ```lua
 {
-  'a-k-l-sdao/tree-sitter-rholang',
-  build = ':TSInstall rholang',
-},
+    "a-k-l-sdao/tree-sitter-rholang",
+    build = "make",
+}
 ```
 
-### 5. Enable highlighting
+### Manual / other plugin managers
 
-Ensure tree-sitter highlighting is enabled in your config:
-
-```lua
-require('nvim-treesitter.configs').setup({
-  highlight = {
-    enable = true,
-  },
-})
+```bash
+git clone https://github.com/a-k-l-sdao/tree-sitter-rholang ~/.local/share/nvim/site/pack/plugins/start/tree-sitter-rholang
+cd ~/.local/share/nvim/site/pack/plugins/start/tree-sitter-rholang
+make
 ```
 
 ### Verify

@@ -1,0 +1,13 @@
+{
+  "name": "tree-sitter-rholang",
+  "version": "0.0.1",
+  "description": "Tree-sitter grammar for Rholang",
+  "main": "bindings/node",
+  "tree-sitter": [
+    {
+      "scope": "source.rholang",
+      "file-types": ["rho"],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

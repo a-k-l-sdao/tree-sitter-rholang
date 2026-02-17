@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Rholang",
+    "authors": [
+      { "name": "F1R3FLY" }
+    ],
+    "links": {
+      "repository": "https://github.com/F1R3FLY-io/f1r3fly"
+    }
+  },
+  "grammars": [
+    {
+      "name": "rholang",
+      "camelcase": "Rholang",
+      "scope": "source.rholang",
+      "path": ".",
+      "file-types": ["rho"],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+target/
+*.o
+*.so
+*.dylib
+build/
+.build/
